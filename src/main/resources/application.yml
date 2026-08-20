@@ -1,0 +1,41 @@
+server:
+  port: 32154
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/blogdb;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+
+  messages:
+    use-code-as-default-message: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+app:
+  jwt:
+    secret: "VGhpc0lzQVN1cGVyU2VjcmV0S2V5VGhhdElzQXRMZWFzdDMyQ2hhcmFjdGVyc0xvbmchISE="
+
+logging:
+  level:
+    com:
+      blogapp: DEBUG
+
+cloudflare:
+  r2:
+    bucket-name: "blog-app-images"
+    account-id: "b18687e3dc130373d1f39f5719b7abf6"
+    access-key: "b73ec34c10dfef37e34b6844d7a6af82"
+    secret-key: "8ab765954a007608653dae37e217b3a11e132a119c7baa72865cfae96451039a"
